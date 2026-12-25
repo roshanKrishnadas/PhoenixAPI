@@ -6,6 +6,9 @@ import java.util.List;
 import java.util.Locale;
 import java.util.Random;
 
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
+
 import com.api.request.model.CreateJobFD;
 import com.api.request.model.FDCustomerAddess;
 import com.api.request.model.FDCustomerProduct;
@@ -14,6 +17,7 @@ import com.api.request.model.Problems;
 import com.github.javafaker.Faker;
 
 public class FakerDataGenerator {
+	private static final Logger LOGGER=LogManager.getLogger(ExcelReaderUtils.class);
 	private final static String COUNTRY="India";
 	 private  final static Locale LOCAL=new Locale("en-IND");
 	private final static Faker FAKER=new Faker(LOCAL);
@@ -28,6 +32,7 @@ public class FakerDataGenerator {
 	private  FakerDataGenerator() {
 	}
 		public static CreateJobFD generateFakerCreateJobData() {
+			LOGGER.info("Generating fake payloads for createJOBPAYLOAD");
 			FdCustomerData custData=generateCustData();
 			FDCustomerAddess custAdd=generateCustAdd();
 			FDCustomerProduct custprod=generateCustProd();
@@ -39,6 +44,7 @@ public class FakerDataGenerator {
 	}
 		public static Iterator<CreateJobFD> generateFakerCreateJobData(int count) {
 			List<CreateJobFD> createJobFDPayloadList=new ArrayList<CreateJobFD>();
+			LOGGER.info("Generating fake{} payloads for createJOBPAYLOAD",count);
 			for(int i=0;i<=count;i++) {
 			FdCustomerData custData=generateCustData();
 			FDCustomerAddess custAdd=generateCustAdd();

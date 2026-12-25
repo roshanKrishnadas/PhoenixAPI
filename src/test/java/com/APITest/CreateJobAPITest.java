@@ -41,7 +41,7 @@ public class CreateJobAPITest {
 		List<Problems>problem=new ArrayList<Problems>();
 		problem.add(problem1);
 		
-		FDCustomerProduct customerproduct=new FDCustomerProduct(DateTimeUtil.getTimeWithDaysAgo(01), "127467466792792", "127467466792792", "127467466792792", DateTimeUtil.getTimeWithDaysAgo(01), Product.NEXUS_2.getCode(), MstModelId.Nexus_2blue.getMstModelId());
+		FDCustomerProduct customerproduct=new FDCustomerProduct(DateTimeUtil.getTimeWithDaysAgo(01), "927467466792792", "927467466792792", "927467466792792", DateTimeUtil.getTimeWithDaysAgo(01), Product.NEXUS_2.getCode(), MstModelId.Nexus_2blue.getMstModelId());
 		FDCustomerAddess customerAdd=new FDCustomerAddess("helloflAT", "namsate aprt", "gajANAN", "wola", "400708", "560023", "mh", "");
 		FdCustomerData customer= new FdCustomerData("ros", "hos", "1234967891", "", "hos@gmail.com", "");
 		createjobfd=new CreateJobFD(ServiceLocation.SERVICE_LOCATION_A.getCode(), Platform.Front_Desk.getCode(), Warranty_Status.IN_WARRANTY.getCode(), OEM.GOOGLE.getCode(), customer, customerAdd, customerproduct, problem);

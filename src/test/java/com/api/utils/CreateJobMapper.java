@@ -3,6 +3,9 @@ package com.api.utils;
 import java.util.ArrayList;
 import java.util.List;
 
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
+
 import com.api.request.model.CreateJobFD;
 import com.api.request.model.FDCustomerAddess;
 import com.api.request.model.FDCustomerProduct;
@@ -11,12 +14,13 @@ import com.api.request.model.Problems;
 import com.dataproviders.api.bean.CreateJobBean;
 
 public class CreateJobMapper {
-	
+	private static final Logger LOGGER=LogManager.getLogger(CreateJobMapper.class);
 	private CreateJobMapper() {
 		
 	}
 public static CreateJobFD mapper(CreateJobBean bean) {
 	//bean--------createJob Payload object
+	LOGGER.info("Converting the creat job bean{} to CreateJobPayload...",bean);
 	int mst_service_location_id=Integer.parseInt(bean.getMst_service_location_id());
 	int mst_platform_id=Integer.parseInt(bean.getMst_platform_id());
 	int mst_warrenty_status_id=Integer.parseInt(bean.getMst_warrenty_status_id());
@@ -47,6 +51,7 @@ public static CreateJobFD mapper(CreateJobBean bean) {
 	problemList.add(problem);
 	
  CreateJobFD createJobPayload=new CreateJobFD(mst_service_location_id, mst_platform_id, mst_warrenty_status_id, mst_oem_id, customerdata, customerAdd, customerProd, problemList);
+ LOGGER.info("converted bean to CreateJobPayload{}",createJobPayload);
 return createJobPayload;
 }
 }
