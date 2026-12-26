@@ -7,10 +7,14 @@ import java.sql.Statement;
 import java.util.ArrayList;
 import java.util.List;
 
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
+
 import com.database.DataBaseManager;
 import com.dataproviders.api.bean.CreateJobBean;
 
 public class CreateJobPayloadDataDao {
+	private static final Logger LOGGER=LogManager.getLogger(CreateJobPayloadDataDao.class);
 	private static final String SQL_QUERY = """
 					Select first_name,
 			last_name,
@@ -65,8 +69,10 @@ public class CreateJobPayloadDataDao {
 		
 		
 		try {
+			LOGGER.info("Getting the Database connection from the Database Manager");
 			 con = DataBaseManager.getConnection();
 			 statement = con.createStatement();
+			 LOGGER.info("Executing the SQL  Query{} ",SQL_QUERY);
 			 result = statement.executeQuery(SQL_QUERY);
 			while(result.next()) {
 				CreateJobBean bean=new CreateJobBean();
@@ -102,7 +108,7 @@ public class CreateJobPayloadDataDao {
 			}
 				
 		} catch (SQLException e) {
-			
+			LOGGER.error("Cannot convert result set to bean",e);
 		}
 		
 		return beanList;

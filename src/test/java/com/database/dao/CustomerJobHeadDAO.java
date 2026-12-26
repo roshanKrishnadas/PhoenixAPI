@@ -5,10 +5,14 @@ import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
+
 import com.database.DataBaseManager;
 import com.database.models.CustomerJobHeadDBModel;
 
 public class CustomerJobHeadDAO {
+	private static final Logger LOGGER=LogManager.getLogger(CustomerJobHeadDAO.class);
 	private  static final String CUSTOMER_JOB_HEAd_DETAILS="""
 			select * from tr_job_head where tr_customer_id=?
 			""";
@@ -28,7 +32,9 @@ private CustomerJobHeadDAO() {
 		CustomerJobHeadDBModel customer=null;
 		
 		try {
+			LOGGER.info("Getting the Database connection from the Database Manager");
 			Connection con = DataBaseManager.getConnection();
+			LOGGER.info("Executing the SQL  Query{} ",CUSTOMER_JOB_HEAd_DETAILS);
 			PreparedStatement statement = con.prepareStatement(CUSTOMER_JOB_HEAd_DETAILS);
 			 statement.setInt(1, customerID);
 			 ResultSet result = statement.executeQuery();
@@ -37,7 +43,7 @@ private CustomerJobHeadDAO() {
 				 
 			 }
 		} catch (SQLException e) {
-			
+			LOGGER.error("Cannot convert result set to CustomerJobHeadDBModel",e);	
 		}
 		return customer;
 	}

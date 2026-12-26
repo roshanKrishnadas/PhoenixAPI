@@ -9,6 +9,7 @@ import org.testng.annotations.Test;
 
 import com.api.request.model.UserCredentails;
 import com.api.services.AuthServices;
+import com.dataproviders.api.bean.UserBEAN;
 
 public class LoginAPIJSONDataProviderTest {
 	private AuthServices authService;
@@ -22,7 +23,7 @@ public class LoginAPIJSONDataProviderTest {
     		dataProvider = "LoginAPIJSONDataProvider"
     		
     		)
-	public void loginTest(UserCredentails userCreds)  {
+	public void loginTest(UserBEAN userCreds)  {
     	
 		 authService.login(userCreds)
 		  .then() 
