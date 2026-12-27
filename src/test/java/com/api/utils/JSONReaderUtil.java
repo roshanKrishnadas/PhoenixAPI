@@ -2,20 +2,19 @@ package com.api.utils;
 
 import java.io.IOException;
 import java.io.InputStream;
-import java.lang.reflect.Array;
 import java.util.Arrays;
 import java.util.Iterator;
 import java.util.List;
 
-import com.api.request.model.UserCredentails;
-import com.fasterxml.jackson.core.exc.StreamReadException;
-import com.fasterxml.jackson.databind.DatabindException;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
+
 import com.fasterxml.jackson.databind.ObjectMapper;
 
 public class JSONReaderUtil {
-
+	private static final Logger LOGGER=LogManager.getLogger(JSONReaderUtil.class);
 	public static <T> Iterator<T> loadJSON(String filename,Class<T[]> classes)  {
-		
+		LOGGER.info("Reading the json from the file{}",filename);
 	InputStream ip = Thread.currentThread().getContextClassLoader().getResourceAsStream(filename);
 
 	          
@@ -26,7 +25,7 @@ public class JSONReaderUtil {
 			classArray = mapper.readValue(ip, classes);
 			list = Arrays.asList(classArray);
 		} catch (IOException e) {
-			
+			LOGGER.error("cannot read the json from file {}",filename,e);
 			e.printStackTrace();
 		}
 		return list.iterator() ;      

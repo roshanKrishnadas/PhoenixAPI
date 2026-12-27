@@ -1,10 +1,8 @@
 package com.APITest;
 
 import static com.api.constant.Role.FD;
-import static com.api.utils.SpecUtil.requestSpec;
 import static com.api.utils.SpecUtil.responseSpec_OK;
 import static com.api.utils.SpecUtil.responseSpec_textHTML;
-import static io.restassured.RestAssured.given;
 import static io.restassured.module.jsv.JsonSchemaValidator.matchesJsonSchemaInClasspath;
 import static org.hamcrest.Matchers.blankOrNullString;
 import static org.hamcrest.Matchers.containsInAnyOrder;

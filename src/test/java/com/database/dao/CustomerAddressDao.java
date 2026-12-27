@@ -5,10 +5,14 @@ import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
+
 import com.database.DataBaseManager;
 import com.database.models.CustomerAddressDBModel;
 
 public class CustomerAddressDao {
+	private static final Logger LOGGER=LogManager.getLogger(CustomerAddressDao.class);
 	private CustomerAddressDao() {
 		
 	}
@@ -32,7 +36,9 @@ public class CustomerAddressDao {
 		CustomerAddressDBModel customeraddressDBmodel = null;
 		
 		try {
+			LOGGER.info("Getting the Database connection from the Database Manager");
 			Connection con = DataBaseManager.getConnection();
+			LOGGER.info("Executing the SQL  Query{} ",CUSTOMER_ADDRESS_QUERY);
 			PreparedStatement statement = con.prepareStatement(CUSTOMER_ADDRESS_QUERY);
 			statement.setInt(1, customerID);
 			ResultSet result = statement.executeQuery();
@@ -42,7 +48,7 @@ public class CustomerAddressDao {
 			}
 			
 		} catch (SQLException e) {
-			// TODO Auto-generated catch block
+			LOGGER.error("Cannot convert result set to CustomerAddressDBModel",e);
 			e.printStackTrace();
 		}
 		return customeraddressDBmodel;
