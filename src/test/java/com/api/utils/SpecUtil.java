@@ -38,7 +38,7 @@ public class SpecUtil {
 				.addFilter(new SensitiveDataFilter())
 				.setBody(Payload)
 				.log(LogDetail.METHOD)
-				.log(LogDetail.BODY)
+				//.log(LogDetail.BODY)
 				.log(LogDetail.HEADERS)
 				.build();
 		return requestSpec;
@@ -79,7 +79,7 @@ public class SpecUtil {
 		.expectContentType(ContentType.JSON)
 		.expectStatusCode(200)
 		.expectResponseTime(Matchers.lessThan(1000L))
-		.log(LogDetail.ALL)
+		//.log(LogDetail.ALL)
 		.build();
 	return responseSpec;
 	}
@@ -88,7 +88,7 @@ public class SpecUtil {
 		.expectContentType(ContentType.JSON)
 		.expectStatusCode(statusCode)
 		.expectResponseTime(Matchers.lessThan(1000L))
-		.log(LogDetail.ALL)
+		//.log(LogDetail.ALL)
 		.build();
 	return responseSpec;
 	}
@@ -97,7 +97,7 @@ public class SpecUtil {
 		
 		.expectStatusCode(statusCode)
 		.expectResponseTime(Matchers.lessThan(1000L))
-		.log(LogDetail.ALL)
+		//.log(LogDetail.ALL)
 		.build();
 	return responseSpec;
 	}
