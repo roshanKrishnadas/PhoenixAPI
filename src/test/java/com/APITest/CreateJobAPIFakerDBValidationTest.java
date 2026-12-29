@@ -1,13 +1,12 @@
 package com.APITest;
 
-import static com.api.utils.SpecUtil.requestWithAuth;
 import static com.api.utils.SpecUtil.responseSpec_OK;
-import static io.restassured.RestAssured.given;
 import static io.restassured.module.jsv.JsonSchemaValidator.matchesJsonSchemaInClasspath;
 
 import org.hamcrest.Matchers;
 import org.testng.Assert;
 import org.testng.annotations.BeforeTest;
+import org.testng.annotations.Listeners;
 import org.testng.annotations.Test;
 
 import com.api.constant.Role;
@@ -21,7 +20,7 @@ import com.database.dao.CustomerJobHeadDAO;
 import com.database.models.CustomerAddressDBModel;
 import com.database.models.CustomerDBModel;
 import com.database.models.CustomerJobHeadDBModel;
-
+@Listeners(com.listener.APITestListener.class)
 public class CreateJobAPIFakerDBValidationTest {
 	private CreateJobFD createjobfd;
 	private JobService jobservice;

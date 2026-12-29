@@ -1,18 +1,17 @@
 package com.api.test.datadriven;
 
-import static com.api.utils.SpecUtil.requestWithAuth;
 import static com.api.utils.SpecUtil.responseSpec_OK;
-import static io.restassured.RestAssured.given;
 import static io.restassured.module.jsv.JsonSchemaValidator.matchesJsonSchemaInClasspath;
 
 import org.hamcrest.Matchers;
 import org.testng.annotations.BeforeTest;
+import org.testng.annotations.Listeners;
 import org.testng.annotations.Test;
 
 import com.api.constant.Role;
 import com.api.request.model.CreateJobFD;
 import com.api.services.JobService;
-
+@Listeners(com.listener.APITestListener.class)
 public class CreateJobAPIExcelDataProviderTest {
 	private JobService jobservice;
 	@BeforeTest(description = "instantiating the job service")

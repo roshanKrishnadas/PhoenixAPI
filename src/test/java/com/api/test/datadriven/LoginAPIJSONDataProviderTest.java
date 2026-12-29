@@ -5,12 +5,12 @@ import static io.restassured.module.jsv.JsonSchemaValidator.matchesJsonSchemaInC
 import static org.hamcrest.Matchers.equalTo;
 
 import org.testng.annotations.BeforeMethod;
+import org.testng.annotations.Listeners;
 import org.testng.annotations.Test;
 
-import com.api.request.model.UserCredentails;
 import com.api.services.AuthServices;
 import com.dataproviders.api.bean.UserBEAN;
-
+@Listeners(com.listener.APITestListener.class)
 public class LoginAPIJSONDataProviderTest {
 	private AuthServices authService;
 	@BeforeMethod

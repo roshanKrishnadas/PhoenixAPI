@@ -13,10 +13,11 @@ import static org.hamcrest.Matchers.not;
 import static org.hamcrest.Matchers.notNullValue;
 
 import org.testng.annotations.BeforeMethod;
+import org.testng.annotations.Listeners;
 import org.testng.annotations.Test;
 
 import com.api.services.DashBoardService;
-
+@Listeners(com.listener.APITestListener.class)
 public class CountAPITest {
 	
 	private DashBoardService dashboardService;
