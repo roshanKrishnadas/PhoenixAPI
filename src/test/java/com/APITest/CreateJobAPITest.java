@@ -1,12 +1,14 @@
 package com.APITest;
 
-import static io.restassured.RestAssured.given;
+import static com.api.utils.SpecUtil.responseSpec_OK;
+import static io.restassured.module.jsv.JsonSchemaValidator.matchesJsonSchemaInClasspath;
 
 import java.util.ArrayList;
 import java.util.List;
 
 import org.hamcrest.Matchers;
 import org.testng.annotations.BeforeTest;
+import org.testng.annotations.Listeners;
 import org.testng.annotations.Test;
 
 import com.api.constant.MstModelId;
@@ -24,10 +26,7 @@ import com.api.request.model.FdCustomerData;
 import com.api.request.model.Problems;
 import com.api.services.JobService;
 import com.api.utils.DateTimeUtil;
-import static com.api.utils.SpecUtil.*;
-
-import static io.restassured.module.jsv.JsonSchemaValidator.*;
-
+@Listeners(com.listener.APITestListener.class)
 public class CreateJobAPITest {
 	private CreateJobFD createjobfd;
 	private JobService jobservice;

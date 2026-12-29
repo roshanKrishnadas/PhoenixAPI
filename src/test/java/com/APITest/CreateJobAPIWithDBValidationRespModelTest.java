@@ -1,6 +1,7 @@
 package com.APITest;
 
-import static io.restassured.RestAssured.given;
+import static com.api.utils.SpecUtil.responseSpec_OK;
+import static io.restassured.module.jsv.JsonSchemaValidator.matchesJsonSchemaInClasspath;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -8,6 +9,7 @@ import java.util.List;
 import org.hamcrest.Matchers;
 import org.testng.Assert;
 import org.testng.annotations.BeforeTest;
+import org.testng.annotations.Listeners;
 import org.testng.annotations.Test;
 
 import com.api.constant.MstModelId;
@@ -36,13 +38,7 @@ import com.database.models.CustomerDBModel;
 import com.database.models.CustomerJobHeadDBModel;
 import com.database.models.CustomerProblemsDBModel;
 import com.database.models.CustomerProductDBModel;
-
-import io.restassured.response.Response;
-
-import static com.api.utils.SpecUtil.*;
-
-import static io.restassured.module.jsv.JsonSchemaValidator.*;
-
+@Listeners(com.listener.APITestListener.class)
 public class CreateJobAPIWithDBValidationRespModelTest {
 	private CreateJobFD createjobfd;
 	private FdCustomerData customer;

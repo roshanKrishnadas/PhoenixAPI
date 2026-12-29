@@ -5,12 +5,13 @@ import static io.restassured.module.jsv.JsonSchemaValidator.matchesJsonSchemaInC
 
 import org.hamcrest.Matchers;
 import org.testng.annotations.BeforeTest;
+import org.testng.annotations.Listeners;
 import org.testng.annotations.Test;
 
 import com.api.constant.Role;
 import com.api.request.model.CreateJobFD;
 import com.api.services.JobService;
-
+@Listeners(com.listener.APITestListener.class)
 public class CreateJobAPIFakerDataProviderTest {
 	private JobService jobservice;
 	
